@@ -1,149 +1,95 @@
-# Sistema de Classificação de Veículos em Prolog
+# Sistema de classificação de veículos
 
-Projeto avaliativo da disciplina **Lógica para Ciências da Computação**.
+Projeto avaliativo da disciplina **Lógica para Ciências da Computação**, desenvolvido em Prolog.
 
-## Descrição
+## Tema e objetivo
 
-O sistema representa um catálogo de 16 veículos (hatch, sedan, SUV, picape, furgão, van, caminhão e cupê) como **fatos** em Prolog e utiliza **regras lógicas** para classificá-los de acordo com categoria, combustível, finalidade, potência, consumo e capacidade de carga. Também recomenda veículos conforme o perfil de uso do interessado (cidade, família, trabalho, aventura, etc.).
+O sistema mantém uma pequena base de conhecimento sobre 11 veículos. A partir dos fatos de categoria, combustível, finalidade, número de portas, consumo e potência, as regras identificam veículos econômicos, ecológicos, familiares, de carga e esportivos. As consultas permitem listar veículos que atendem a cada critério e classificar um veículo específico.
 
-> **Escopo dos dados:** os valores formam uma base didática para demonstrar fatos e regras. Como o projeto não fixa ano-modelo, versão ou fonte por veículo, potência, consumo e carga não devem ser apresentados como ficha técnica oficial. Para veículos elétricos, o valor de `consumo/2` é apenas uma equivalência didática; km/l equivalente não é diretamente comparável ao consumo em km/l de um veículo a combustão.
+Os valores são didáticos e servem para demonstrar fatos e regras. Não representam necessariamente fichas técnicas oficiais de versões e anos específicos.
 
-## Estrutura do repositório
+## Arquivos
 
-| Arquivo | Conteúdo |
-|---|---|
-| `veiculos.pl` | Código-fonte completo e comentado |
-| `Apresentacao.pptx` | Apresentação com tema, objetivo, regras e consultas |
-| `DEMONSTRACAO.md` | Roteiro de apresentação e comandos para a demonstração |
-| `saida_demo.txt` | Saída real da execução do predicado `demo` |
-| `README.md` | Este arquivo |
+- `veiculos.pl`: código-fonte, base de conhecimento, regras e consultas de demonstração.
+- `APRESENTACAO.md`: conteúdo dos slides alinhado ao código atual, pronto para passar para PowerPoint/Google Slides.
+- `DEMONSTRACAO.md`: roteiro para apresentar e executar consultas.
+- `saida_demo.txt`: resultados da consulta `demo`.
 
 ## Como executar
 
-1. Instale o [SWI-Prolog](https://www.swi-prolog.org/Download.html).
-2. No terminal, dentro da pasta do projeto:
+Instale o [SWI-Prolog](https://www.swi-prolog.org/Download.html), abra o terminal nesta pasta e execute:
 
-```
+```text
 swipl -q -s veiculos.pl
 ```
 
-3. Faça as consultas no prompt `?-`. Para rodar todos os exemplos de uma vez:
-
-```
-?- demo.
-```
-
-No Windows, se os acentos aparecerem incorretos no terminal, execute `chcp 65001` antes de iniciar o SWI-Prolog. Um roteiro curto de apresentação está em [DEMONSTRACAO.md](DEMONSTRACAO.md).
+No prompt do Prolog, rode as demonstrações com `demo.` ou faça uma consulta individual. Para encerrar, use `halt.`.
 
 ## Base de conhecimento
 
-Cada veículo possui os fatos abaixo, no formato `atributo(veiculo, valor)`:
-
-`categoria/2`, `combustivel/2`, `finalidade/2`, `portas/2`, `lugares/2`, `potencia/2` (cv), `consumo/2` (km/l; nos elétricos, km/l equivalente) e `carga/2` (kg).
-
-Exemplo:
+Cada veículo é representado por fatos no formato `atributo(veiculo, valor)`. Por exemplo:
 
 ```prolog
+veiculo(onix).
 categoria(onix, hatch).
 combustivel(onix, flex).
+finalidade(onix, passeio).
+portas(onix, 4).
 consumo(onix, 14).
+potencia(onix, 116).
 ```
 
-## Regras lógicas
+A base contém 11 veículos: Onix, Mobi, Corolla, Compass, Hilux, Strada, Accelo, Dolphin, Seal, Corolla Cross Hybrid e Mustang.
 
-| Regra | Critério |
+## Regras
+
+| Predicado | Critério |
 |---|---|
 | `economico(V)` | consumo de pelo menos 13 km/l |
 | `ecologico(V)` | combustível elétrico ou híbrido |
-| `familiar(V)` | SUV ou sedan, 4 portas ou mais, 5 lugares ou mais |
-| `veiculo_de_carga(V)` | finalidade de trabalho ou carga e pelo menos 500 kg |
+| `familiar(V)` | SUV ou sedan com pelo menos 4 portas |
+| `de_carga(V)` | finalidade trabalho ou carga |
 | `esportivo(V)` | potência de pelo menos 300 cv |
-| `indicado_para_cidade(V)` | hatch de passeio, 4 lugares ou mais e pelo menos 12 km/l |
-| `bom_off_road(V)` | SUV ou picape com pelo menos 200 cv |
-| `classe(V, Classe)` | pesado, utilitário ou passeio, conforme a categoria |
-| `mesma_categoria(V1, V2)` | dois veículos distintos da mesma categoria |
-| `mais_economico_que(V1, V2)` | V1 tem consumo melhor que V2 |
-| `recomendar(Perfil, V)` | liga um perfil de uso às regras acima |
-| `recomendar_combinado(P1, P2, V)` | atende dois perfis ao mesmo tempo |
 
-O material conta 12 regras no total: 10 regras de classificação/comparação e 2 regras de recomendação (`recomendar/2` e `recomendar_combinado/3`). Os sete perfis são casos definidos por cláusulas de `recomendar/2`.
+O predicado `aplica(Regra, V)` conecta o nome de cada regra ao seu critério. `listar(Regra)` reúne os veículos que satisfazem a regra; `classificar(V)` reúne as classificações de um veículo.
 
-## Predicados de consulta
+## Consultas e resultados
 
-- `ficha(V)`: mostra os dados cadastrados do veículo.
-- `classificar(V)`: mostra a ficha, a classe e todas as classificações do veículo.
-- `listar(Perfil)`: lista os veículos recomendados para um perfil.
-- `demo`: executa os exemplos de consulta.
-
-Perfis disponíveis: `cidade`, `familia`, `trabalho`, `sustentavel`, `aventura`, `velocidade`, `economia`.
-
-## Exemplos de consultas e resultados
+Os exemplos a seguir podem ser digitados no prompt `?-` do SWI-Prolog.
 
 **1. O Onix é econômico?**
-```
+
+```prolog
 ?- economico(onix).
 true.
 ```
 
 **2. Quais veículos são ecológicos?**
-```
-?- findall(V, ecologico(V), L).
-L = [dolphin, seal, corolla_cross_hybrid].
+
+```prolog
+?- listar(ecologico).
+ecologico: [dolphin,seal,corolla_cross_hybrid]
 ```
 
-**3. Quais veículos são recomendados para uma família?**
-```
-?- listar(familia).
-Perfil familia: [corolla,civic,compass,tracker,seal,corolla_cross_hybrid,wrangler]
+**3. Quais veículos são familiares?**
+
+```prolog
+?- listar(familiar).
+familiar: [corolla,compass,seal,corolla_cross_hybrid]
 ```
 
-**4. Qual é a classificação completa do Mustang?**
+**4. Quais veículos são de carga?**
+
+```prolog
+?- listar(de_carga).
+de_carga: [hilux,strada,accelo]
 ```
+
+**5. Como o Mustang é classificado?**
+
+```prolog
 ?- classificar(mustang).
-Veículo: mustang
-  Categoria: cupe | Combustível: gasolina | Finalidade: esportivo
-  Portas: 2 | Lugares: 4 | Potência: 480 cv
-  Consumo: 7 km/l | Carga: 150 kg
-  Classe: passeio
-  Classificações: [esportivo]
+mustang: [esportivo]
 ```
 
-**5. Quais veículos servem para cidade e também são econômicos?**
-```
-?- findall(V, recomendar_combinado(cidade, economia, V), L).
-L = [onix, mobi, dolphin].
-```
-
-**6. Quais veículos são recomendados para trabalho e para aventura?**
-```
-?- listar(trabalho).
-Perfil trabalho: [hilux,strada,fiorino,accelo]
-?- listar(aventura).
-Perfil aventura: [wrangler,hilux]
-```
-
-**7. Quais veículos são da mesma categoria do Corolla?**
-```
-?- findall(V, mesma_categoria(corolla, V), L).
-L = [civic, seal].
-```
-
-**8. O Dolphin consome menos que o Onix?**
-```
-?- mais_economico_que(dolphin, onix).
-true.
-```
-
-**9. Quais veículos são da classe pesado?**
-```
-?- findall(V, classe(V, pesado), L).
-L = [accelo].
-```
-
-A saída completa da execução de `demo` está em `saida_demo.txt`.
-
-## Como adicionar um novo veículo
-
-1. Inclua `veiculo(novo).` na lista de veículos.
-2. Adicione um fato para cada atributo (`categoria`, `combustivel`, `finalidade`, `portas`, `lugares`, `potencia`, `consumo`, `carga`).
-3. As regras passam a classificá-lo automaticamente, sem alterar nenhuma delas.
+Para executar os cinco exemplos em sequência, use `demo.`.

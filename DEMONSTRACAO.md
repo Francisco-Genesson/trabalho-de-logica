@@ -1,59 +1,39 @@
-# Roteiro de demonstração (até 5 minutos)
+# Roteiro de demonstração
 
-## 1. Apresente o problema (30 s)
+## 1. Apresente o problema
 
-O sistema representa características de veículos em uma base de fatos e usa regras para responder perguntas como “quais servem para cidade?” ou “quais são econômicos?”.
+O projeto representa um catálogo de veículos e responde perguntas por meio de regras lógicas. Por exemplo: quais veículos são econômicos, ecológicos, familiares, de carga ou esportivos?
 
-## 2. Mostre a base de conhecimento (45 s)
+## 2. Mostre os fatos
 
-Abra `veiculos.pl` e mostre um veículo, por exemplo:
+No arquivo `veiculos.pl`, mostre alguns fatos do Onix, como `categoria(onix, hatch).`, `combustivel(onix, flex).` e `consumo(onix, 14).`. Explique que cada fato registra uma informação da base de conhecimento.
 
-```prolog
-categoria(onix, hatch).
-combustivel(onix, flex).
-finalidade(onix, passeio).
-consumo(onix, 14).
-```
+## 3. Explique as regras
 
-Explique que cada linha é um fato e que os outros atributos seguem o mesmo formato.
+Mostre `economico(V)`: a regra procura o consumo do veículo e verifica se é igual ou superior a 13 km/l. As demais regras consultam combustível, categoria, finalidade ou potência.
 
-## 3. Explique uma regra (45 s)
+## 4. Demonstre as consultas
 
-Mostre `economico/1`: a regra consulta `consumo/2` e verifica se o valor é pelo menos 13. Prolog busca os fatos que satisfazem essas condições.
-
-## 4. Faça consultas ao vivo (2 min)
-
-No terminal, na pasta do projeto, execute:
+Na pasta do projeto, abra o SWI-Prolog:
 
 ```text
-chcp 65001
 swipl -q -s veiculos.pl
 ```
 
-No prompt `?-`, demonstre:
+No prompt `?-`, execute:
 
 ```prolog
 economico(onix).
-findall(V, ecologico(V), L).
-listar(familia).
-recomendar_combinado(cidade, economia, V).
+listar(ecologico).
+listar(familiar).
+listar(de_carga).
 classificar(mustang).
 ```
 
-Explique que `findall/3` junta as respostas em uma lista e que `classificar/1` imprime a ficha e os rótulos deduzidos.
+Para executar todas as demonstrações em sequência, use `demo.`. O comando `listar/1` usa `findall/3` para reunir as respostas em uma lista.
 
-Para sair do SWI-Prolog, use `halt.`.
+## 5. Conclusão
 
-## 5. Feche com limites e extensão (1 min)
+O sistema contém fatos sobre 11 veículos e cinco regras de classificação. Um veículo pode receber mais de uma classificação. Para incluir outro veículo, adicione-o à lista e informe seus atributos; as regras existentes poderão classificá-lo automaticamente.
 
-Existem 16 veículos, 10 regras de classificação/comparação e duas regras de recomendação; os perfis são definidos por cláusulas de `recomendar/2`. A base é didática: não define ano-modelo e os dados de consumo são equivalências simplificadas, especialmente para elétricos. Para uso como ficha técnica, seria necessário escolher versões/anos e documentar fontes. Um novo veículo pode ser incluído adicionando seus fatos à base.
-
-## Demonstração completa
-
-Para executar os nove exemplos preparados no código de uma vez:
-
-```text
-swipl -q -s veiculos.pl -g demo -t halt
-```
-
-O resultado esperado está registrado em `saida_demo.txt`.
+Encerre o SWI-Prolog com `halt.`.

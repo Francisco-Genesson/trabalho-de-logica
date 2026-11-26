@@ -1,32 +1,14 @@
-=== Consulta 1: o Onix é econômico? ===
+1) O Onix é econômico?
 Sim
 
-=== Consulta 2: quais veículos são ecológicos? ===
-[dolphin,seal,corolla_cross_hybrid]
+2) Quais veículos são ecológicos?
+ecologico: [dolphin,seal,corolla_cross_hybrid]
 
-=== Consulta 3: recomendação para o perfil família ===
-Perfil familia: [corolla,civic,compass,tracker,seal,corolla_cross_hybrid,wrangler]
+3) Quais veículos são familiares?
+familiar: [corolla,compass,seal,corolla_cross_hybrid]
 
-=== Consulta 4: classificação completa do Mustang ===
-Veículo: mustang
-  Categoria: cupe | Combustível: gasolina | Finalidade: esportivo
-  Portas: 2 | Lugares: 4 | Potência: 480 cv
-  Consumo: 7 km/l | Carga: 150 kg
-  Classe: passeio
-  Classificações: [esportivo]
+4) Quais veículos são de carga?
+de_carga: [hilux,strada,accelo]
 
-=== Consulta 5: recomendação combinada (cidade + economia) ===
-[onix,mobi,dolphin]
-
-=== Consulta 6: veículos de carga e perfil aventura ===
-Perfil trabalho: [hilux,strada,fiorino,accelo]
-Perfil aventura: [wrangler,hilux]
-
-=== Consulta 7: veículos da mesma categoria do Corolla ===
-[civic,seal]
-
-=== Consulta 8: o Dolphin consome menos que o Onix? ===
-Sim
-
-=== Consulta 9: quais veículos são da classe pesado? ===
-[accelo]
+5) Como o Mustang é classificado?
+mustang: [esportivo]
