@@ -12,8 +12,6 @@ Os valores são didáticos e servem para demonstrar fatos e regras. Não represe
 
 - `veiculos.pl`: código-fonte, base de conhecimento, regras e consultas de demonstração.
 - `Apresentacao.pptx`: apresentação para entrega e demonstração.
-- `APRESENTACAO.md`: resumo textual dos slides.
-- `DEMONSTRACAO.md`: roteiro para apresentar e executar consultas.
 - `saida_demo.txt`: resultados da consulta `demo`.
 
 ## Como executar
