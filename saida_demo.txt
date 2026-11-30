@@ -1,14 +1,14 @@
-1) O Onix é econômico?
+1) O Onix e economico?
 Sim
 
-2) Quais veículos são ecológicos?
+2) Quais veiculos sao ecologicos?
 ecologico: [dolphin,seal,corolla_cross_hybrid]
 
-3) Quais veículos são familiares?
+3) Quais veiculos sao familiares?
 familiar: [corolla,compass,seal,corolla_cross_hybrid]
 
-4) Quais veículos são de carga?
+4) Quais veiculos sao de carga?
 de_carga: [hilux,strada,accelo]
 
-5) Como o Mustang é classificado?
+5) Como o Mustang e classificado?
 mustang: [esportivo]

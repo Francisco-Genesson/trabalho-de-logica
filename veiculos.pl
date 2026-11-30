@@ -1,8 +1,8 @@
-% Classificação de veículos em Prolog
+% Classificacao de veiculos em Prolog
 
 % FATOS (atributo(veiculo, valor))
 
-% veículos cadastrados
+% veiculos cadastrados
 veiculo(onix).
 veiculo(mobi).
 veiculo(corolla).
@@ -28,7 +28,7 @@ categoria(seal, sedan).
 categoria(corolla_cross_hybrid, suv).
 categoria(mustang, cupe).
 
-% combustível: flex, gasolina, diesel, eletrico, hibrido
+% combustivel: flex, gasolina, diesel, eletrico, hibrido
 combustivel(onix, flex).
 combustivel(mobi, flex).
 combustivel(corolla, flex).
@@ -54,7 +54,7 @@ finalidade(seal, passeio).
 finalidade(corolla_cross_hybrid, familiar).
 finalidade(mustang, esportivo).
 
-% número de portas
+% numero de portas
 portas(onix, 4).
 portas(mobi, 4).
 portas(corolla, 4).
@@ -67,7 +67,7 @@ portas(seal, 4).
 portas(corolla_cross_hybrid, 4).
 portas(mustang, 2).
 
-% consumo em km/l (nos elétricos é o equivalente)
+% consumo em km/l (nos eletricos e o equivalente)
 consumo(onix, 14).
 consumo(mobi, 15).
 consumo(corolla, 12).
@@ -80,7 +80,7 @@ consumo(seal, 18).
 consumo(corolla_cross_hybrid, 16).
 consumo(mustang, 7).
 
-% potência em cv
+% potencia em cv
 potencia(onix, 116).
 potencia(mobi, 75).
 potencia(corolla, 177).
@@ -94,12 +94,12 @@ potencia(corolla_cross_hybrid, 122).
 potencia(mustang, 480).
 
 
-% 1) econômico: faz pelo menos 13 km/l
+% 1) economico: faz pelo menos 13 km/l
 economico(V) :-
     consumo(V, Km),
     Km >= 13.
 
-% 2) ecológico: elétrico ou híbrido
+% 2) ecologico: eletrico ou hibrido
 ecologico(V) :-
     combustivel(V, C),
     ( C = eletrico ; C = hibrido ).
@@ -123,19 +123,19 @@ esportivo(V) :-
 
 % CONSULTAS
 
-% aplica liga o nome da regra à regra, pra poder usar nos predicados abaixo
+% aplica liga o nome da regra a regra, pra poder usar nos predicados abaixo
 aplica(economico, V)  :- economico(V).
 aplica(ecologico, V)  :- ecologico(V).
 aplica(familiar, V)   :- familiar(V).
 aplica(de_carga, V)   :- de_carga(V).
 aplica(esportivo, V)  :- esportivo(V).
 
-% listar: mostra os veículos que passam na regra, ex: listar(economico).
+% listar: mostra os veiculos que passam na regra, ex: listar(economico).
 listar(Regra) :-
     findall(V, aplica(Regra, V), Lista),
     format("~w: ~w~n", [Regra, Lista]).
 
-% classificar: mostra as regras que o veículo cumpre, ex: classificar(mustang).
+% classificar: mostra as regras que o veiculo cumpre, ex: classificar(mustang).
 classificar(V) :-
     veiculo(V),
     findall(R, aplica(R, V), Regras),
@@ -143,17 +143,17 @@ classificar(V) :-
 
 % EXEMPLOS (roda com ?- demo.)
 demo :-
-    writeln("1) O Onix é econômico?"),
-    ( economico(onix) -> writeln("Sim") ; writeln("Não") ), nl,
+    writeln("1) O Onix e economico?"),
+    ( economico(onix) -> writeln("Sim") ; writeln("Nao") ), nl,
 
-    writeln("2) Quais veículos são ecológicos?"),
+    writeln("2) Quais veiculos sao ecologicos?"),
     listar(ecologico), nl,
 
-    writeln("3) Quais veículos são familiares?"),
+    writeln("3) Quais veiculos sao familiares?"),
     listar(familiar), nl,
 
-    writeln("4) Quais veículos são de carga?"),
+    writeln("4) Quais veiculos sao de carga?"),
     listar(de_carga), nl,
 
-    writeln("5) Como o Mustang é classificado?"),
+    writeln("5) Como o Mustang e classificado?"),
     classificar(mustang).
