@@ -4,14 +4,15 @@ Projeto avaliativo da disciplina **Lógica para Ciências da Computação**, des
 
 ## Tema e objetivo
 
-O sistema mantém uma pequena base de conhecimento sobre 11 veículos. A partir dos fatos de categoria, combustível, finalidade, número de portas, consumo e potência, as regras identificam veículos econômicos, ecológicos, familiares, de carga e esportivos. As consultas permitem listar veículos que atendem a cada critério e classificar um veículo específico.
+Uma pessoa precisa escolher um veículo adequado ao seu perfil e comparar opções por economia, sustentabilidade, uso familiar, carga e potência. O sistema mantém uma base de conhecimento sobre 11 veículos e usa fatos de categoria, combustível, finalidade, número de portas, consumo e potência para classificá-los. As consultas permitem listar veículos que atendem a cada critério e classificar um veículo específico.
 
 Os valores são didáticos e servem para demonstrar fatos e regras. Não representam necessariamente fichas técnicas oficiais de versões e anos específicos.
 
 ## Arquivos
 
 - `veiculos.pl`: código-fonte, base de conhecimento, regras e consultas de demonstração.
-- `APRESENTACAO.md`: conteúdo dos slides alinhado ao código atual, pronto para passar para PowerPoint/Google Slides.
+- `Apresentacao.pptx`: apresentação para entrega e demonstração.
+- `APRESENTACAO.md`: resumo textual dos slides.
 - `DEMONSTRACAO.md`: roteiro para apresentar e executar consultas.
 - `saida_demo.txt`: resultados da consulta `demo`.
 
