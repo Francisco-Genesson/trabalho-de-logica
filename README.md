@@ -1,6 +1,13 @@
 # Sistema de classificação de veículos
 
-Projeto avaliativo da disciplina **Lógica para Ciências da Computação**, desenvolvido em Prolog.
+## Universidade Federal do Vale do São Francisco
+
+| Informação | Dados |
+|---|---|
+| **Integrantes** | Francisco Genesson Ribeiro Gomes<br>Rian Lucas do Nascimento Silva |
+| **Professor** | Allanyo Antonio Silva Santos |
+| **Disciplina** | Lógica para Ciência da Computação |
+| **Projeto** | Sistema de classificação de veículos em Prolog |
 
 ## Tema e objetivo
 
